@@ -34,14 +34,14 @@
 <!-- nav -->
 <header class="nav" id="nav">
   <div class="nav-inner">
-    <a href="#top" class="brand">
-      <span class="brand-mark">E</span>
-      <span class="brand-text">edu<span class="dot">.</span></span>
+    <a href="#top" class="brand" aria-label="Edu Lazy Creator — beranda">
+      <span class="brand-mark">EL</span>
+      <span class="brand-text">EDU_LAZY<span class="dot">/</span>CREATOR</span>
     </a>
     <nav class="nav-links" aria-label="Navigasi utama">
-      <a href="#about">Tentang</a>
-      <a href="#work">Proyek</a>
-      <a href="#stack">Stack</a>
+      <a href="#about">Profil</a>
+      <a href="#work">Katalog</a>
+      <a href="#stack">Sistem</a>
       <a href="#contact">Kontak</a>
     </nav>
     <a class="btn btn-ghost btn-sm" href="https://github.com/edulazycreator-beep" target="_blank" rel="noopener">GitHub ↗</a>
@@ -53,44 +53,29 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero-inner">
-      <span class="badge" data-reveal>
-        <span class="pulse"></span> Terbuka untuk kolaborasi
-      </span>
-
-      <h1 class="hero-title">
-        <span class="line" data-reveal style="--d:0ms">Membangun produk</span>
-        <span class="line" data-reveal style="--d:90ms">digital yang terasa</span>
-        <span class="line" data-reveal style="--d:180ms"><em>premium</em>.</span>
-      </h1>
-
-      <p class="lede" data-reveal style="--d:280ms">
-        Saya <strong>Edu</strong> — developer &amp; product builder. Merancang dan menulis
-        aplikasi <strong>Android</strong>, <strong>macOS</strong>, dan <strong>web</strong> dengan
-        perhatian pada detail: animasi halus, performa ringan, dan antarmuka yang tidak berisik.
-      </p>
-
-      <div class="cta-row" data-reveal style="--d:360ms">
-        <a class="btn btn-primary magnetic" href="#work">
-          Lihat Proyek
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="btn btn-ghost magnetic" href="https://github.com/edulazycreator-beep" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.7 4.7 18.7 5 18.7 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
-          GitHub
-        </a>
+      <div class="hero-copy">
+        <span class="badge" data-reveal><span class="pulse"></span> STATUS / TERBUKA UNTUK KOLABORASI</span>
+        <p class="hero-kicker" data-reveal>INDEPENDENT DEVELOPER · PRODUCT BUILDER</p>
+        <h1 class="hero-title">
+          <span class="line" data-reveal>Ide digital,</span>
+          <span class="line accent" data-reveal style="--d:90ms">dibangun nyata.</span>
+        </h1>
+        <p class="lede" data-reveal style="--d:180ms">Saya <strong>Edu Lazy Creator</strong>. Saya mengeksplorasi dan membangun produk untuk Android, desktop, web, audio, dan streaming—dengan antarmuka yang jelas serta implementasi yang terukur.</p>
+        <div class="cta-row" data-reveal style="--d:260ms">
+          <a class="btn btn-primary magnetic" href="#work">Jelajahi katalog <span aria-hidden="true">↘</span></a>
+          <a class="btn btn-ghost magnetic" href="https://github.com/edulazycreator-beep" target="_blank" rel="noopener">Buka GitHub <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-
-      <div class="hero-meta" data-reveal style="--d:440ms">
-        <span><i class="dot-live"></i> 25+ repositori publik</span>
-        <span class="sep"></span>
-        <span>Kotlin · Swift · C++ · TypeScript</span>
-      </div>
+      <aside class="system-panel" data-reveal style="--d:220ms" aria-label="Ringkasan profil">
+        <div class="panel-head"><span>CREATOR_NODE</span><span class="signal">ONLINE</span></div>
+        <div class="orb" aria-hidden="true"><span></span></div>
+        <dl class="system-data">
+          <div><dt>FOKUS</dt><dd>PRODUCT ENGINEERING</dd></div>
+          <div><dt>RUANG</dt><dd>ANDROID · WEB · DESKTOP</dd></div>
+          <div><dt>MODE</dt><dd>BUILD / ITERATE / SHIP</dd></div>
+        </dl>
+      </aside>
     </div>
-
-    <a href="#about" class="scroll-hint" aria-label="Gulir ke bawah">
-      <span class="mouse"><span class="wheel"></span></span>
-      <span class="hint-text">scroll</span>
-    </a>
   </section>
 
   <!-- MARQUEE -->
@@ -118,42 +103,36 @@
   <!-- ABOUT / STATS -->
   <section class="section" id="about">
     <div class="section-head">
-      <span class="eyebrow" data-reveal>01 — Tentang</span>
-      <h2 class="section-title" data-reveal style="--d:80ms">
-        Detail kecil yang membuat<br /><em>segalanya</em> terasa mahal.
-      </h2>
+      <span class="eyebrow" data-reveal>01 / PROFIL</span>
+      <h2 class="section-title" data-reveal style="--d:80ms">Membangun di persimpangan<br /><em>produk, media, dan kode.</em></h2>
     </div>
 
     <div class="about-grid">
       <div class="about-copy" data-reveal>
         <p>
-          Saya membangun perangkat lunak end-to-end: dari riset alur, desain antarmuka,
-          sampai pipeline build dan rilis. Fokus saya adalah produk yang <strong>terasa cepat</strong>
-          — animasi 60fps, transisi yang tidak mengagetkan, dan tipografi yang tenang.
+          Saya mengubah gagasan menjadi prototipe dan produk yang bisa diuji. Repositori saya mencakup aplikasi <strong>Android</strong>, eksperimen audio, alat streaming, dan pengalaman web.
         </p>
         <p>
-          Sebagian besar pekerjaan saya berada di ekosistem <strong>Android</strong> dan
-          <strong>macOS</strong>, dengan beberapa eksperimen di dunia audio, streaming, dan
-          broadcast production.
+          Pendekatan saya sederhana: struktur yang mudah dipahami, visual yang punya karakter, dan iterasi cepat tanpa mengorbankan kegunaan.
         </p>
       </div>
 
       <div class="stats" data-reveal style="--d:120ms">
         <div class="stat">
-          <span class="stat-num" data-count="25" data-suffix="+">0</span>
-          <span class="stat-label">Repositori publik</span>
+          <span class="stat-num">ANDROID</span>
+          <span class="stat-label">Aplikasi &amp; utilitas Kotlin</span>
         </div>
         <div class="stat">
-          <span class="stat-num" data-count="6" data-suffix="">0</span>
-          <span class="stat-label">Bahasa &amp; platform</span>
+          <span class="stat-num">MEDIA</span>
+          <span class="stat-label">Audio, radio &amp; streaming</span>
         </div>
         <div class="stat">
-          <span class="stat-num" data-count="100" data-suffix="%">0</span>
-          <span class="stat-label">Fokus pada detail</span>
+          <span class="stat-num">WEB</span>
+          <span class="stat-label">Landing page &amp; eksperimen</span>
         </div>
         <div class="stat">
-          <span class="stat-num" data-count="60" data-suffix="fps">0</span>
-          <span class="stat-label">Target animasi</span>
+          <span class="stat-num">OPEN</span>
+          <span class="stat-label">Proyek publik di GitHub</span>
         </div>
       </div>
     </div>
