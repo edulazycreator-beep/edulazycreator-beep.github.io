@@ -7,12 +7,11 @@ Personal landing page — dark premium aesthetic, smooth scroll-driven animation
 - GitHub Pages (user site)
 
 ## Features
-- Aurora gradient mesh background with animated blobs
-- Cursor spotlight + custom glow cursor
-- Scroll reveal via IntersectionObserver
-- 3D tilt cards, magnetic buttons
-- Animated counters, infinite marquee
-- Fully responsive, respects `prefers-reduced-motion`
+- Dark technical grid dengan glow biru–ungu
+- Hero system panel dan katalog proyek modular
+- Tautan langsung ke repositori proyek publik
+- Scroll reveal, cursor spotlight, tilt cards, magnetic buttons
+- Responsive, keyboard focus states, dan dukungan `prefers-reduced-motion`
 
 ## Local preview
 Open `index.html` in a browser, or:
