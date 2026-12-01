@@ -206,3 +206,19 @@
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 })();
+
+
+/* Compact mobile navigation. */
+(function () {
+  const toggle = document.querySelector(".nav-toggle");
+  const links = document.querySelector(".nav-links");
+  if (!toggle || !links) return;
+  toggle.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!open));
+    links.classList.toggle("is-open", !open);
+  });
+  links.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+    toggle.setAttribute("aria-expanded", "false"); links.classList.remove("is-open");
+  }));
+})();
