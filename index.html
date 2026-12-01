@@ -2,247 +2,1288 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Edu Lazy Creator — Developer & Product Builder</title>
-<meta name="description" content="Developer & product builder. Membangun aplikasi Android, macOS, dan web dengan detail yang rapi — dari broadcast switcher sampai media player." />
-<meta name="theme-color" content="#05060a" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Edu Lazy Creator — Product Engineering: Android, macOS, Web & Broadcast</title>
+<meta name="description" content="Product engineer yang membangun aplikasi Android, aplikasi macOS, web, dan perangkat audio/broadcast. 34 repo publik — dari nol sampai rilis." />
+<meta name="theme-color" content="#0A0A0C" />
+<meta name="color-scheme" content="dark" />
+<meta name="author" content="Edu Lazy Creator" />
+<link rel="canonical" href="https://edulazycreator-beep.github.io/" />
 
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Edu Lazy Creator — Developer & Product Builder" />
-<meta property="og:description" content="Membangun produk digital yang terasa premium. Android · macOS · Web." />
+<meta property="og:site_name" content="Edu Lazy Creator" />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:title" content="Edu Lazy Creator — Membangun produk digital yang terasa premium" />
+<meta property="og:description" content="Android, desktop, web, audio, dan broadcast. Satu standar: rapi, cepat, selesai." />
 <meta property="og:url" content="https://edulazycreator-beep.github.io/" />
-<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Edu Lazy Creator — Membangun produk digital yang terasa premium" />
+<meta name="twitter:description" content="Android, desktop, web, audio, dan broadcast. Satu standar: rapi, cepat, selesai." />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css" />
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+/* ============================================================
+   TOKENS — semua warna & ukuran lewat custom property
+   ============================================================ */
+:root{
+  /* warna */
+  --bg:#0A0A0C;
+  --surface:#121315;
+  --elevated:#18191C;
+  --line:#222325;
+  --line-soft:rgba(250,248,249,.06);
+  --text:#FAF8F9;
+  --muted:#8C8C91;
+  --faint:#5E5E63;      /* dekoratif: nomor, ikon, separator */
+  --faint-text:#8E8E93; /* teks mikro yang harus terbaca (>=4.5:1 di surface) */
+  --glow:#C8303A;
+  --cta:#EFEDEF;
+  --cta-ink:#040404;
+
+  /* tipografi */
+  --font:"Host Grotesk","Space Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --fs-h1:clamp(44px,7.6vw,88px);
+  --fs-h2:clamp(30px,4.5vw,52px);
+  --fs-h3:clamp(19px,2.2vw,23px);
+  --fs-body:17px;
+  --fs-small:15px;
+  --fs-label:12px;
+
+  /* ruang */
+  --maxw:1120px;
+  --pad-x:20px;
+  --section-y:72px;
+  --gutter:14px;
+
+  /* bentuk */
+  --r-card:20px;
+  --r-pill:999px;
+  --r-sm:12px;
+
+  /* efek */
+  --dur:200ms;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --blur:12px;
+}
+
+@media (min-width:768px){
+  :root{ --pad-x:32px; --gutter:18px; }
+}
+@media (min-width:1120px){
+  :root{ --pad-x:40px; --section-y:112px; --gutter:20px; }
+}
+
+/* ============================================================
+   RESET & DASAR
+   ============================================================ */
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  font-size:var(--fs-body);
+  line-height:1.6;
+  font-weight:400;
+  letter-spacing:-0.011em;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+img,svg{ display:block; max-width:100%; }
+a{ color:inherit; text-decoration:none; }
+button{ font:inherit; color:inherit; }
+h1,h2,h3,h4,p,ul,ol,figure,dl,dt,dd{ margin:0; }
+ul,ol{ padding:0; list-style:none; }
+::selection{ background:rgba(200,48,58,.32); color:var(--text); }
+
+:where(a,button,summary,[tabindex]):focus-visible{
+  outline:2px solid var(--text);
+  outline-offset:3px;
+  border-radius:6px;
+}
+
+/* grain halus (opsional, 1 layer tetap agar tidak ada layout shift) */
+body::after{
+  content:"";
+  position:fixed; inset:0;
+  pointer-events:none;
+  z-index:1;
+  opacity:.022;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* skip link */
+.skip{
+  position:absolute; left:-9999px; top:0;
+  z-index:100;
+  background:var(--cta); color:var(--cta-ink);
+  padding:12px 20px; border-radius:var(--r-pill);
+  font-size:var(--fs-label); font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+}
+.skip:focus{ left:16px; top:16px; }
+
+/* utilitas teks */
+.wrap{ width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:var(--pad-x); }
+.label{
+  font-size:var(--fs-label);
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--faint);
+  font-variant-numeric:tabular-nums;
+  display:inline-flex; align-items:center; gap:8px;
+}
+.num{ font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1; }
+
+/* ============================================================
+   GLOW — merah hanya sebagai radial-gradient lembut
+   ============================================================ */
+.glow{
+  position:absolute;
+  border-radius:50%;
+  pointer-events:none;
+  z-index:0;
+  filter:blur(60px);
+  background:radial-gradient(circle at center, rgba(200,48,58,.35) 0%, rgba(200,48,58,.18) 42%, rgba(200,48,58,0) 72%);
+}
+.glow--hero{
+  width:min(960px,150vw); height:min(700px,95vw);
+  top:-160px; left:50%; transform:translateX(-50%);
+  filter:blur(80px);
+}
+
+/* ============================================================
+   NAV — kaca gelap
+   ============================================================ */
+.nav{
+  position:sticky; top:0; z-index:50;
+  background:rgba(10,10,12,.7);
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(140%);
+  backdrop-filter:blur(var(--blur)) saturate(140%);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  width:100%; max-width:var(--maxw); margin-inline:auto;
+  padding:14px var(--pad-x);
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+}
+.brand{ display:inline-flex; align-items:center; gap:10px; }
+.brand-mark{
+  width:32px; height:32px; flex:none;
+  display:grid; place-items:center;
+  border-radius:9px;
+  border:1px solid var(--line);
+  background:var(--elevated);
+  font-size:12px; font-weight:700; letter-spacing:.04em;
+  color:var(--text);
+}
+.brand-text{
+  font-size:12px; font-weight:600;
+  letter-spacing:.11em; text-transform:uppercase;
+  color:var(--text);
+  white-space:nowrap;
+}
+
+.nav-links{ display:none; align-items:center; gap:4px; }
+.nav-links a{
+  padding:9px 14px; border-radius:var(--r-pill);
+  font-size:var(--fs-small); color:var(--muted);
+  transition:color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.nav-links a:hover{ color:var(--text); background:var(--elevated); }
+
+.nav-actions{ display:flex; align-items:center; gap:8px; }
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  border-radius:var(--r-pill);
+  font-size:var(--fs-small); font-weight:500;
+  padding:12px 22px;
+  border:1px solid transparent;
+  cursor:pointer;
+  transition:transform var(--dur) var(--ease), background var(--dur) var(--ease),
+             border-color var(--dur) var(--ease), opacity var(--dur) var(--ease);
+  white-space:nowrap;
+  min-height:44px;
+}
+.btn--solid{ background:var(--cta); color:var(--cta-ink); border-color:var(--cta); font-weight:600; }
+.btn--solid:hover{ background:#fff; border-color:#fff; }
+.btn--ghost{ background:transparent; color:var(--text); border-color:var(--line); }
+.btn--ghost:hover{ border-color:#3a3b3f; background:var(--surface); }
+.btn--sm{ padding:9px 16px; font-size:var(--fs-label); min-height:38px; letter-spacing:.02em; }
+.btn:hover{ transform:translateY(-1px); }
+
+/* menu toggle mobile */
+.menu-toggle{
+  display:inline-flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  width:44px; height:44px;
+  background:var(--elevated); border:1px solid var(--line);
+  border-radius:var(--r-pill); cursor:pointer;
+}
+.menu-toggle span{
+  display:block; width:16px; height:1.5px; background:var(--text);
+  border-radius:2px; transition:transform var(--dur) var(--ease), opacity var(--dur) var(--ease);
+}
+.menu-toggle span + span{ margin-top:4px; }
+.menu-toggle[aria-expanded="true"] span:nth-child(1){ transform:translateY(5.5px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+.menu-toggle[aria-expanded="true"] span:nth-child(3){ transform:translateY(-5.5px) rotate(-45deg); }
+
+.mobile-menu{
+  display:none;
+  border-top:1px solid var(--line);
+  background:rgba(10,10,12,.94);
+  -webkit-backdrop-filter:blur(var(--blur));
+  backdrop-filter:blur(var(--blur));
+  padding:8px var(--pad-x) 18px;
+}
+.mobile-menu.is-open{ display:block; }
+.mobile-menu a{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:15px 2px;
+  border-bottom:1px solid var(--line);
+  color:var(--text); font-size:16px;
+}
+.mobile-menu a:last-child{ border-bottom:0; }
+.mobile-menu a span{ color:var(--faint-text); font-size:var(--fs-label); letter-spacing:.1em; }
+
+/* layar sangat kecil (<=399px): nav hanya brand + toggle, GitHub pindah ke menu */
+@media (max-width:399px){
+  .nav-actions .btn--sm{ display:none; }
+  .brand-text{ font-size:11px; letter-spacing:.09em; }
+}
+
+@media (min-width:768px){
+  .nav-inner{ padding-block:16px; }
+  .nav-links{ display:flex; }
+  .menu-toggle{ display:none; }
+  .mobile-menu{ display:none !important; }
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative;
+  overflow:hidden;
+  padding-top:clamp(56px,11vw,104px);
+  padding-bottom:clamp(48px,8vw,80px);
+  isolation:isolate;
+}
+.hero-inner{ position:relative; z-index:2; text-align:center; }
+
+.chip{
+  display:inline-flex; align-items:center; gap:9px;
+  padding:8px 15px 8px 13px;
+  border:1px solid var(--line);
+  border-radius:var(--r-pill);
+  background:rgba(24,25,28,.7);
+  font-size:11px; font-weight:600;
+  letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.dot{
+  width:6px; height:6px; border-radius:50%;
+  background:var(--glow); flex:none;
+  box-shadow:0 0 0 0 rgba(200,48,58,.55);
+  animation:pulse 2.4s var(--ease) infinite;
+}
+@keyframes pulse{
+  0%{ box-shadow:0 0 0 0 rgba(200,48,58,.5); }
+  70%{ box-shadow:0 0 0 8px rgba(200,48,58,0); }
+  100%{ box-shadow:0 0 0 0 rgba(200,48,58,0); }
+}
+@media (prefers-reduced-motion:reduce){
+  .dot{ animation:none; }
+}
+
+.hero h1{
+  margin:22px auto 0;
+  max-width:1040px;
+  font-size:var(--fs-h1);
+  line-height:.98;
+  font-weight:500;
+  letter-spacing:-.035em;
+  color:var(--text);
+  text-wrap:balance;
+}
+.hero p.lede{
+  margin:22px auto 0;
+  max-width:54ch;
+  color:var(--muted);
+  font-size:var(--fs-body);
+  line-height:1.6;
+}
+.hero p.lede strong{ color:#c9c7ca; font-weight:400; }
+
+.br-lg{ display:none; }
+@media (min-width:900px){ .br-lg{ display:inline; } }
+
+.hero-cta{
+  margin-top:30px;
+  display:flex; flex-wrap:wrap; gap:10px; justify-content:center;
+}
+@media (max-width:479px){
+  .hero-cta .btn{ flex:1 1 100%; }
+}
+
+/* ---------- mockup panel terminal ---------- */
+.panel{
+  position:relative; z-index:2;
+  text-align:left;
+  margin:clamp(40px,7vw,64px) auto 0;
+  max-width:860px;
+  border:1px solid var(--line);
+  border-radius:var(--r-card);
+  background:linear-gradient(180deg, #131417 0%, #101113 100%);
+  overflow:hidden;
+  box-shadow:0 30px 80px -40px rgba(0,0,0,.9);
+}
+.panel-bar{
+  display:flex; align-items:center; gap:8px;
+  padding:12px 14px;
+  border-bottom:1px solid var(--line);
+  background:rgba(24,25,28,.6);
+}
+.panel-dots{ display:flex; gap:5px; }
+.panel-dots i{ width:8px; height:8px; border-radius:50%; background:#2b2c30; display:block; }
+.panel-dots i:first-child{ background:#39302f; }
+.panel-title{
+  margin-left:6px;
+  font-size:11px; letter-spacing:.09em; text-transform:uppercase;
+  color:var(--faint-text); font-variant-numeric:tabular-nums;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.panel-body{ padding:8px 14px 14px; }
+.prow{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:2px 16px;
+  padding:13px 0;
+  border-bottom:1px solid var(--line-soft);
+}
+.prow:last-child{ border-bottom:0; }
+.prow dt{
+  font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--faint-text); font-weight:600;
+}
+.prow dd{
+  margin:0;
+  font-size:15px; color:var(--text);
+  letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;
+}
+.prow dd em{ font-style:normal; color:var(--muted); }
+.prow dd .accent{ color:var(--glow); }
+.pfoot{
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px;
+  padding:14px;
+  border-top:1px solid var(--line);
+  background:rgba(24,25,28,.42);
+  font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--muted); font-variant-numeric:tabular-nums;
+}
+.pfoot .sep{ color:#33343a; }
+.pfoot .live{ display:inline-flex; align-items:center; gap:7px; color:#c7c5c8; }
+.pfoot .live i{ width:5px; height:5px; border-radius:50%; background:var(--glow); display:block; }
+
+@media (min-width:640px){
+  .prow{ grid-template-columns:150px 1fr; align-items:baseline; }
+  .panel-body{ padding:10px 18px 16px; }
+  .prow dd{ font-size:16px; }
+}
+
+/* ============================================================
+   MARQUEE
+   ============================================================ */
+.marquee{
+  position:relative;
+  overflow:hidden;
+  border-block:1px solid var(--line);
+  padding:16px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+}
+.marquee-track{
+  display:flex; width:max-content;
+  animation:slide 34s linear infinite;
+}
+.marquee-track span{
+  display:inline-flex; align-items:center; gap:14px;
+  padding-inline:14px;
+  font-size:12px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--faint); white-space:nowrap;
+}
+.marquee-track span::after{
+  content:""; width:4px; height:4px; border-radius:50%;
+  background:#2e2f34; display:block;
+}
+@keyframes slide{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+@media (prefers-reduced-motion:reduce){
+  .marquee-track{ animation:none; }
+  .marquee{ overflow-x:auto; }
+}
+
+/* ============================================================
+   SEKSI UMUM
+   ============================================================ */
+.section{
+  position:relative;
+  padding-block:var(--section-y);
+  border-top:1px solid var(--line);
+}
+.section-head{
+  display:flex; flex-direction:column; gap:14px;
+  margin-bottom:clamp(28px,5vw,44px);
+}
+.section-head .label{ color:var(--faint-text); }
+.section-head h2{
+  font-size:var(--fs-h2);
+  line-height:1.03;
+  font-weight:500;
+  letter-spacing:-.032em;
+  color:var(--text);
+  max-width:20ch;
+  text-wrap:balance;
+}
+.section-head p{
+  color:var(--muted);
+  font-size:var(--fs-body);
+  max-width:56ch;
+}
+/* anchor tidak tertutup nav sticky */
+:where(section[id], footer[id]){ scroll-margin-top:72px; }
+@media (min-width:768px){ :where(section[id], footer[id]){ scroll-margin-top:80px; } }
+
+.rule{
+  height:1px; border:0; margin:0;
+  background:linear-gradient(90deg, rgba(200,48,58,.42), rgba(200,48,58,.06) 45%, transparent 78%);
+}
+@media (min-width:768px){
+  .section-head{ gap:16px; }
+}
+
+/* ============================================================
+   01 PROFIL
+   ============================================================ */
+.profile-grid{
+  display:grid; gap:clamp(28px,5vw,56px);
+}
+.prose p{
+  color:var(--muted);
+  font-size:var(--fs-body);
+  line-height:1.68;
+  max-width:60ch;
+}
+.prose p + p{ margin-top:16px; }
+.prose p strong{ color:var(--text); font-weight:500; }
+
+.metrics{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+  border-radius:var(--r-card);
+  overflow:hidden;
+}
+.metric{
+  background:var(--surface);
+  padding:20px 18px;
+  display:flex; flex-direction:column; gap:6px;
+}
+.metric .v{
+  font-size:clamp(30px,6vw,40px);
+  line-height:1;
+  font-weight:500;
+  letter-spacing:-.03em;
+  color:var(--text);
+  font-variant-numeric:tabular-nums;
+  font-feature-settings:"tnum" 1;
+}
+.metric .k{
+  font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--faint-text); font-weight:600;
+}
+@media (min-width:768px){
+  .profile-grid{ grid-template-columns:minmax(0,1fr) minmax(0,.92fr); align-items:start; }
+  .metric{ padding:24px 22px; }
+}
+@media (min-width:1120px){
+  .metric .v{ font-size:44px; }
+}
+
+/* ============================================================
+   02 PROYEK — bento
+   ============================================================ */
+.bento{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:var(--gutter);
+}
+.card{
+  position:relative;
+  display:flex; flex-direction:column;
+  min-height:172px;
+  padding:22px;
+  border:1px solid var(--line);
+  border-radius:var(--r-card);
+  background:var(--surface);
+  overflow:hidden;
+  transition:border-color var(--dur) var(--ease), background var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.card:hover{ border-color:#35363b; background:var(--elevated); transform:translateY(-2px); }
+.card .type{
+  font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--faint-text); font-weight:600;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.card .arrow{
+  color:var(--faint);
+  font-size:15px; line-height:1;
+  transition:color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.card:hover .arrow{ color:var(--text); transform:translate(-1px,-1px); }
+.card h3{
+  margin-top:14px;
+  font-size:var(--fs-h3);
+  font-weight:500;
+  letter-spacing:-.02em;
+  line-height:1.2;
+  color:var(--text);
+}
+.card p{
+  margin-top:8px;
+  color:var(--muted);
+  font-size:var(--fs-small);
+  line-height:1.55;
+}
+.tags{
+  margin-top:auto; padding-top:18px;
+  display:flex; flex-wrap:wrap; gap:6px;
+}
+.tags li{
+  font-size:11px; letter-spacing:.04em;
+  color:var(--muted);
+  border:1px solid var(--line);
+  border-radius:var(--r-pill);
+  padding:4px 10px;
+  background:rgba(10,10,12,.4);
+}
+
+/* kartu unggulan — satu-satunya kartu berglow selain CTA */
+.card--feature{
+  grid-column:1 / -1;
+  min-height:0;
+  padding:clamp(24px,4vw,34px);
+  background:linear-gradient(160deg,#161719 0%,#101113 62%);
+  border-color:#2b2c31;
+}
+.card--feature::before{
+  content:"";
+  position:absolute;
+  width:min(460px,120%); aspect-ratio:1;
+  top:-52%; right:-18%;
+  border-radius:50%;
+  background:radial-gradient(circle at center,
+    rgba(200,48,58,.34) 0%,
+    rgba(200,48,58,.27) 22%,
+    rgba(200,48,58,.16) 40%,
+    rgba(200,48,58,.07) 56%,
+    rgba(200,48,58,.02) 68%,
+    rgba(200,48,58,0) 78%);
+  pointer-events:none;
+  z-index:0;
+}
+.card--feature > *{ position:relative; z-index:1; }
+.card--feature .type{ color:#a9a7ab; }
+.card--feature h3{
+  font-size:clamp(24px,4.6vw,34px);
+  letter-spacing:-.03em;
+  margin-top:16px;
+}
+.card--feature p{
+  margin-top:10px;
+  font-size:var(--fs-body);
+  color:#a9a8ac;
+  max-width:44ch;
+}
+.card--feature .feat-foot{
+  margin-top:24px;
+  display:flex; flex-direction:column; align-items:flex-start; gap:18px;
+}
+/* di kartu unggulan tag tidak boleh auto-stretch (parent-nya bukan kolom) */
+.card--feature .tags{ margin-top:0; padding-top:0; }
+.card--feature .goto{
+  display:inline-flex; align-items:center; gap:7px;
+  align-self:flex-start;
+  font-size:var(--fs-small); color:var(--text);
+  border-bottom:1px solid #3a3b40;
+  padding-bottom:2px;
+}
+.card--feature:hover .goto{ border-color:var(--text); }
+
+.bento-foot{
+  margin-top:clamp(26px,4vw,36px);
+  display:flex; justify-content:flex-start;
+}
+@media (min-width:768px){
+  .bento{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .bento-foot{ justify-content:center; }
+}
+@media (min-width:768px) and (max-width:1119px){
+  /* tablet 2 kolom: 8 kartu → 4 baris penuh */
+  .card--feature{ grid-column:1 / -1; }
+}
+@media (min-width:1120px){
+  /* 12 kolom: unggulan 8 + pendamping 4, lalu 6 kartu @4 → semua baris terisi penuh */
+  .bento{ grid-template-columns:repeat(12,minmax(0,1fr)); }
+  .bento .card{ grid-column:span 4; }
+  .bento .card--feature{ grid-column:span 8; }
+  .card--feature p{ max-width:44ch; }
+}
+
+/* ============================================================
+   03 STACK
+   ============================================================ */
+.stack{ border-top:1px solid var(--line); }
+.stack-row{
+  display:grid;
+  grid-template-columns:36px 1fr;
+  gap:4px 14px;
+  padding:20px 0;
+  border-bottom:1px solid var(--line);
+  align-items:baseline;
+}
+.stack-row .n{
+  font-size:11px; letter-spacing:.1em;
+  color:var(--faint-text); font-weight:600;
+  font-variant-numeric:tabular-nums;
+}
+.stack-row h3{
+  font-size:var(--fs-h3);
+  font-weight:500; letter-spacing:-.02em;
+  color:var(--text);
+}
+.stack-row p{
+  grid-column:2;
+  color:var(--muted);
+  font-size:var(--fs-small);
+  line-height:1.55;
+}
+@media (min-width:768px){
+  .stack-row{ grid-template-columns:56px 300px 1fr; align-items:baseline; padding:24px 0; }
+  .stack-row p{ grid-column:3; }
+}
+
+/* ============================================================
+   04 CARA KERJA
+   ============================================================ */
+.process{
+  display:grid; gap:var(--gutter);
+  counter-reset:step;
+}
+.step{
+  position:relative;
+  padding:22px 22px 24px;
+  border:1px solid var(--line);
+  border-radius:var(--r-card);
+  background:var(--surface);
+}
+.step .n{
+  font-size:11px; letter-spacing:.1em; font-weight:600;
+  color:var(--glow);
+  font-variant-numeric:tabular-nums;
+  display:block; margin-bottom:14px;
+}
+.step h3{ font-size:var(--fs-h3); font-weight:500; letter-spacing:-.02em; }
+.step p{ margin-top:8px; color:var(--muted); font-size:var(--fs-small); line-height:1.55; }
+@media (min-width:768px){
+  .process{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.faq{ border-top:1px solid var(--line); }
+.faq details{
+  border-bottom:1px solid var(--line);
+  padding:0;
+}
+.faq summary{
+  display:flex; align-items:center; justify-content:space-between; gap:18px;
+  padding:20px 2px;
+  cursor:pointer;
+  list-style:none;
+  font-size:clamp(16px,2.2vw,18px);
+  font-weight:500;
+  letter-spacing:-.015em;
+  color:var(--text);
+  transition:color var(--dur) var(--ease);
+}
+.faq summary::-webkit-details-marker{ display:none; }
+.faq summary:hover{ color:#fff; }
+.faq summary .ic{
+  position:relative; flex:none;
+  width:14px; height:14px;
+}
+.faq summary .ic::before,
+.faq summary .ic::after{
+  content:""; position:absolute; left:50%; top:50%;
+  background:var(--muted);
+  transform:translate(-50%,-50%);
+  transition:transform var(--dur) var(--ease), opacity var(--dur) var(--ease);
+}
+.faq summary .ic::before{ width:14px; height:1.5px; }
+.faq summary .ic::after{ width:1.5px; height:14px; }
+.faq details[open] summary .ic::after{ transform:translate(-50%,-50%) rotate(90deg); opacity:0; }
+.faq details[open] summary{ color:var(--text); }
+.faq .answer{
+  padding:0 2px 22px;
+  color:var(--muted);
+  font-size:var(--fs-small);
+  line-height:1.65;
+  max-width:70ch;
+}
+.faq .answer a{ color:#c9c7ca; border-bottom:1px solid #3a3b40; }
+.faq .answer a:hover{ color:var(--text); border-color:var(--text); }
+
+/* ============================================================
+   CTA AKHIR — glow kedua
+   ============================================================ */
+.final{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  padding-block:clamp(72px,12vw,132px);
+  border-top:1px solid var(--line);
+  text-align:center;
+}
+/* glow kedua: elips penuh yang memudar di dalam section (tanpa tepi terpotong) */
+.final::before{
+  content:"";
+  position:absolute; inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:radial-gradient(68% 82% at 50% 78%,
+    rgba(200,48,58,.32) 0%,
+    rgba(200,48,58,.22) 26%,
+    rgba(200,48,58,.12) 44%,
+    rgba(200,48,58,.05) 60%,
+    rgba(200,48,58,.015) 72%,
+    rgba(200,48,58,0) 82%);
+}
+.final .inner{ position:relative; z-index:2; }
+.final h2{
+  font-size:var(--fs-h2);
+  line-height:1.02;
+  font-weight:500;
+  letter-spacing:-.033em;
+  max-width:15ch;   /* desktop: pecah setelah "ide?" agar 2 baris seimbang */
+  margin-inline:auto;
+  text-wrap:balance;
+}
+.final p{
+  margin:18px auto 0;
+  max-width:46ch;
+  color:var(--muted);
+  font-size:var(--fs-body);
+}
+.final .btn{
+  margin-top:28px;
+  padding:15px 30px;
+  font-size:16px;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{
+  border-top:1px solid var(--line);
+  padding-block:28px 34px;
+}
+.footer-inner{
+  display:flex; flex-direction:column; gap:16px;
+  font-size:var(--fs-label);
+  letter-spacing:.05em;
+  color:var(--faint-text);
+  text-transform:uppercase;
+  font-variant-numeric:tabular-nums;
+}
+.footer-inner .fbrand{ color:var(--muted); letter-spacing:.1em; }
+.footer-links{ display:flex; flex-wrap:wrap; align-items:center; gap:16px; }
+.footer a.to-top{
+  display:inline-flex; align-items:center; gap:7px;
+  color:var(--muted);
+  border-bottom:1px solid transparent;
+  padding-bottom:1px;
+  transition:color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.footer a.to-top:hover{ color:var(--text); border-color:#3a3b40; }
+@media (min-width:768px){
+  .footer-inner{ flex-direction:row; align-items:center; justify-content:space-between; gap:24px; }
+}
+
+/* ============================================================
+   SCROLL REVEAL — hormati prefers-reduced-motion
+   ============================================================ */
+.reveal{ opacity:1; transform:none; }
+@media (prefers-reduced-motion:no-preference){
+  .js .reveal{
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity 220ms var(--ease), transform 220ms var(--ease);
+    will-change:opacity, transform;
+  }
+  .js .reveal.in{ opacity:1; transform:none; }
+}
+</style>
 </head>
-<body>
 
-<!-- ambient layers -->
-<div class="aurora" aria-hidden="true">
-  <span class="blob blob-1"></span>
-  <span class="blob blob-2"></span>
-  <span class="blob blob-3"></span>
-</div>
-<div class="grid-overlay" aria-hidden="true"></div>
-<div class="noise" aria-hidden="true"></div>
-<div class="cursor-glow" aria-hidden="true"></div>
-<div class="scroll-progress" aria-hidden="true"><span></span></div>
+<body id="top">
+<a class="skip" href="#main">Lompat ke konten utama</a>
 
-<!-- nav -->
-<header class="nav" id="nav">
+<!-- ============ NAV ============ -->
+<header class="nav">
   <div class="nav-inner">
-    <a href="#top" class="brand" aria-label="Edu Lazy Creator — beranda">
-      <span class="brand-mark">EL</span>
-      <span class="brand-text">EDU_LAZY<span class="dot">/</span>CREATOR</span>
+    <a href="#top" class="brand" aria-label="Edu Lazy Creator — ke atas halaman">
+      <span class="brand-mark" aria-hidden="true">EL</span>
+      <span class="brand-text">Edu Lazy Creator</span>
     </a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Buka navigasi">Menu</button>
-    <nav class="nav-links" id="primary-navigation" aria-label="Navigasi utama">
-      <a href="#about">Profil</a>
-      <a href="#work">Katalog</a>
-      <a href="#stack">Sistem</a>
-      <a href="#contact">Kontak</a>
+
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#profil">Profil</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#stack">Stack</a>
+      <a href="#kontak">Kontak</a>
     </nav>
-    <a class="btn btn-ghost btn-sm" href="https://github.com/edulazycreator-beep" target="_blank" rel="noopener">GitHub ↗</a>
+
+    <div class="nav-actions">
+      <a class="btn btn--ghost btn--sm" href="https://github.com/edulazycreator-beep" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&#8599;</span></a>
+      <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Buka menu navigasi">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Navigasi seluler">
+    <a href="#profil">Profil <span aria-hidden="true">01</span></a>
+    <a href="#proyek">Proyek <span aria-hidden="true">02</span></a>
+    <a href="#stack">Stack <span aria-hidden="true">03</span></a>
+    <a href="#kontak">Kontak <span aria-hidden="true">04</span></a>
+    <a href="https://github.com/edulazycreator-beep" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&#8599;</span></a>
+  </nav>
 </header>
 
-<main id="top">
+<main id="main">
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <span class="badge" data-reveal><span class="pulse"></span> STATUS / TERBUKA UNTUK KOLABORASI</span>
-        <p class="hero-kicker" data-reveal>INDEPENDENT DEVELOPER · PRODUCT BUILDER</p>
-        <h1 class="hero-title">
-          <span class="line" data-reveal>Ide digital,</span>
-          <span class="line accent" data-reveal style="--d:90ms">dibangun nyata.</span>
-        </h1>
-        <p class="lede" data-reveal style="--d:180ms">Saya <strong>Edu Lazy Creator</strong>. Saya mengeksplorasi dan membangun produk untuk Android, desktop, web, audio, dan streaming—dengan antarmuka yang jelas serta implementasi yang terukur.</p>
-        <div class="cta-row" data-reveal style="--d:260ms">
-          <a class="btn btn-primary magnetic" href="#work">Jelajahi katalog <span aria-hidden="true">↘</span></a>
-          <a class="btn btn-ghost magnetic" href="https://github.com/edulazycreator-beep" target="_blank" rel="noopener">Buka GitHub <span aria-hidden="true">↗</span></a>
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="glow glow--hero" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <p class="chip"><span class="dot" aria-hidden="true"></span> Terbuka untuk kolaborasi</p>
+
+      <h1 id="heroTitle">Membangun produk digital<br class="br-lg" /> yang terasa premium.</h1>
+
+      <p class="lede">
+        <strong>Android · Desktop · Web · Audio · Broadcast</strong> — satu standar: rapi dan selesai.
+      </p>
+
+      <div class="hero-cta">
+        <a class="btn btn--solid" href="#proyek">Lihat proyek</a>
+        <a class="btn btn--ghost" href="https://github.com/edulazycreator-beep" target="_blank" rel="noopener noreferrer">Profil GitHub <span aria-hidden="true">&#8599;</span></a>
+      </div>
+
+      <!-- mockup panel status (bukan gambar) -->
+      <div class="panel" role="group" aria-label="Ringkasan status kerja">
+        <div class="panel-bar">
+          <span class="panel-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="panel-title">edu@lazycore — status</span>
+        </div>
+        <dl class="panel-body">
+          <div class="prow">
+            <dt>Fokus</dt>
+            <dd>Product Engineering</dd>
+          </div>
+          <div class="prow">
+            <dt>Ruang</dt>
+            <dd>Android <em>/</em> Web <em>/</em> Desktop</dd>
+          </div>
+          <div class="prow">
+            <dt>Mode</dt>
+            <dd>Build <em>→</em> Iterate <em>→</em> Ship</dd>
+          </div>
+        </dl>
+        <div class="pfoot">
+          <span class="live"><i aria-hidden="true"></i> 34 repo publik</span>
+          <span class="sep" aria-hidden="true">|</span>
+          <span>0 <em aria-hidden="true">→</em> ship</span>
         </div>
       </div>
-      <aside class="system-panel" data-reveal style="--d:220ms" aria-label="Ringkasan profil">
-        <div class="panel-head"><span>CREATOR_NODE</span><span class="signal">ONLINE</span></div>
-        <div class="orb" aria-hidden="true"><span></span></div>
-        <dl class="system-data">
-          <div><dt>FOKUS</dt><dd>PRODUCT ENGINEERING</dd></div>
-          <div><dt>RUANG</dt><dd>ANDROID · WEB · DESKTOP</dd></div>
-          <div><dt>MODE</dt><dd>BUILD / ITERATE / SHIP</dd></div>
-        </dl>
-      </aside>
     </div>
   </section>
 
-  <!-- MARQUEE -->
+  <!-- ============ MARQUEE ============ -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>Android</span><span class="star">✦</span>
-      <span>macOS</span><span class="star">✦</span>
-      <span>Kotlin</span><span class="star">✦</span>
-      <span>SwiftUI</span><span class="star">✦</span>
-      <span>Jetpack Compose</span><span class="star">✦</span>
-      <span>C++</span><span class="star">✦</span>
-      <span>TypeScript</span><span class="star">✦</span>
-      <span>Broadcast Engineering</span><span class="star">✦</span>
-      <span>Android</span><span class="star">✦</span>
-      <span>macOS</span><span class="star">✦</span>
-      <span>Kotlin</span><span class="star">✦</span>
-      <span>SwiftUI</span><span class="star">✦</span>
-      <span>Jetpack Compose</span><span class="star">✦</span>
-      <span>C++</span><span class="star">✦</span>
-      <span>TypeScript</span><span class="star">✦</span>
-      <span>Broadcast Engineering</span><span class="star">✦</span>
+      <span>Android</span><span>Kotlin</span><span>Jetpack Compose</span><span>SwiftUI</span>
+      <span>C++</span><span>C#</span><span>TypeScript</span><span>Broadcast Engineering</span>
+      <span>Android</span><span>Kotlin</span><span>Jetpack Compose</span><span>SwiftUI</span>
+      <span>C++</span><span>C#</span><span>TypeScript</span><span>Broadcast Engineering</span>
     </div>
   </div>
 
-  <!-- ABOUT / STATS -->
-  <section class="section" id="about">
-    <div class="section-head">
-      <span class="eyebrow" data-reveal>01 / PROFIL</span>
-      <h2 class="section-title" data-reveal style="--d:80ms">Membangun di persimpangan <br /> <em>produk, media, dan kode.</em></h2>
-    </div>
-
-    <div class="about-grid">
-      <div class="about-copy" data-reveal>
-        <p>
-          Saya mengubah gagasan menjadi prototipe dan produk yang bisa diuji. Repositori saya mencakup aplikasi <strong>Android</strong>, eksperimen audio, alat streaming, dan pengalaman web.
-        </p>
-        <p>
-          Pendekatan saya sederhana: struktur yang mudah dipahami, visual yang punya karakter, dan iterasi cepat tanpa mengorbankan kegunaan.
-        </p>
+  <!-- ============ 01 PROFIL ============ -->
+  <section class="section" id="profil" aria-labelledby="profilTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="label">01 / Profil</p>
+        <h2 id="profilTitle">Satu orang, banyak platform, satu standar.</h2>
       </div>
 
-      <div class="stats" data-reveal style="--d:120ms">
-        <div class="stat">
-          <span class="stat-num">ANDROID</span>
-          <span class="stat-label">Aplikasi &amp; utilitas Kotlin</span>
+      <div class="profile-grid">
+        <div class="prose reveal">
+          <p>
+            Saya membangun perangkat lunak dari nol sampai bisa dipakai: aplikasi Android dengan
+            <strong>Kotlin dan Jetpack Compose</strong>, aplikasi macOS dengan <strong>Swift/SwiftUI</strong>,
+            utilitas native C++ dan C#, sampai antarmuka web dengan HTML, CSS, dan JavaScript murni.
+            Fokusnya bukan demo, tapi produk yang selesai — terpasang, jalan, dan enak dipakai.
+          </p>
+          <p>
+            Sebagian besar pekerjaan berputar di sekitar <strong>media dan siaran</strong>: radio online,
+            switcher produksi, pemrosesan audio, dan alat bantu unduhan. Semua dikerjakan sendiri —
+            desain, kode, build, sampai rilis. Repositori di bawah adalah buktinya, bukan portofolio gambar.
+          </p>
         </div>
-        <div class="stat">
-          <span class="stat-num">MEDIA</span>
-          <span class="stat-label">Audio, radio &amp; streaming</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num">WEB</span>
-          <span class="stat-label">Landing page &amp; eksperimen</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num">OPEN</span>
-          <span class="stat-label">Proyek publik di GitHub</span>
-        </div>
+
+        <ul class="metrics reveal">
+          <li class="metric">
+            <span class="v" data-count="34">34</span>
+            <span class="k">Repo publik</span>
+          </li>
+          <li class="metric">
+            <span class="v" data-count="6">6</span>
+            <span class="k">Platform &amp; stack</span>
+          </li>
+          <li class="metric">
+            <span class="v" data-count="12">12</span>
+            <span class="k">Aplikasi Android</span>
+          </li>
+          <li class="metric">
+            <span class="v">100%</span>
+            <span class="k">Ship mandiri</span>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- WORK -->
-  <section class="section" id="work">
-    <div class="section-head">
-      <span class="eyebrow" data-reveal>02 — Proyek</span>
-      <h2 class="section-title" data-reveal style="--d:80ms">Sebagian yang <br /> sedang saya <em>bangun</em>.</h2>
-    </div>
+  <!-- ============ 02 PROYEK ============ -->
+  <section class="section" id="proyek" aria-labelledby="proyekTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="label">02 / Proyek</p>
+        <h2 id="proyekTitle">Pilih satu, semuanya bisa dibuka.</h2>
+        <p>Delapan repositori yang paling menggambarkan cara kerja saya — dari aplikasi radio sampai switcher siaran.</p>
+      </div>
 
-    <div class="cards">
+      <div class="bento">
 
-      <a class="card tilt" href="https://github.com/edulazycreator-beep/radio-nusantara" target="_blank" rel="noopener" data-reveal>
-        <div class="card-glow"></div><span class="card-index">MODEL / 01</span>
-        <div class="card-top"><span class="chip">KOTLIN</span><span class="card-arrow">↗</span></div>
-        <h3>Radio Nusantara</h3>
-        <p>Aplikasi Android radio online Indonesia yang dibangun dengan Jetpack Compose.</p>
-        <div class="card-foot"><span class="tag">ANDROID</span><span class="tag">RADIO</span></div>
-      </a>
-
-      <a class="card tilt" href="https://github.com/edulazycreator-beep/SDM" target="_blank" rel="noopener" data-reveal style="--d:70ms">
-        <div class="card-glow"></div><span class="card-index">MODEL / 02</span>
-        <div class="card-top"><span class="chip">DOWNLOAD TOOL</span><span class="card-arrow">↗</span></div>
-        <h3>SDM</h3><p>Smart Download Manager—proyek utilitas unduhan dengan landing page pendamping publik.</p>
-        <div class="card-foot"><span class="tag">UTILITY</span><span class="tag">PRODUCT</span></div>
-      </a>
-
-      <a class="card tilt" href="https://github.com/edulazycreator-beep/Live-Core-Studio" target="_blank" rel="noopener" data-reveal style="--d:140ms">
-        <div class="card-glow"></div><span class="card-index">MODEL / 03</span>
-        <div class="card-top"><span class="chip">C#</span><span class="card-arrow">↗</span></div>
-        <h3>Live-Core-Studio</h3><p>Eksplorasi perangkat lunak studio dan workflow produksi siaran.</p>
-        <div class="card-foot"><span class="tag">DESKTOP</span><span class="tag">BROADCAST</span></div>
-      </a>
-
-      <a class="card tilt" href="https://github.com/edulazycreator-beep/MIX-IT" target="_blank" rel="noopener" data-reveal>
-        <div class="card-glow"></div><span class="card-index">MODEL / 04</span>
-        <div class="card-top"><span class="chip">C++</span><span class="card-arrow">↗</span></div>
-        <h3>MIX-IT</h3><p>Eksperimen software audio native dalam ekosistem proyek kreatif Edu.</p>
-        <div class="card-foot"><span class="tag">AUDIO</span><span class="tag">NATIVE</span></div>
-      </a>
-
-      <a class="card tilt" href="https://github.com/edulazycreator-beep/YukLive" target="_blank" rel="noopener" data-reveal style="--d:70ms">
-        <div class="card-glow"></div><span class="card-index">MODEL / 05</span>
-        <div class="card-top"><span class="chip">KOTLIN</span><span class="card-arrow">↗</span></div>
-        <h3>YukLive</h3><p>Proyek Android yang mengeksplorasi pengalaman live dan media.</p>
-        <div class="card-foot"><span class="tag">ANDROID</span><span class="tag">LIVE</span></div>
-      </a>
-
-      <a class="card tilt" href="https://github.com/edulazycreator-beep/9droid" target="_blank" rel="noopener" data-reveal style="--d:140ms">
-        <div class="card-glow"></div><span class="card-index">MODEL / 06</span>
-        <div class="card-top"><span class="chip">KOTLIN</span><span class="card-arrow">↗</span></div>
-        <h3>9droid</h3><p>Proyek Android publik terbaru dalam rangkaian eksperimen aplikasi mobile.</p>
-        <div class="card-foot"><span class="tag">MOBILE</span><span class="tag">KOTLIN</span></div>
-      </a>
-
-    </div>
-
-    <div class="work-cta" data-reveal>
-      <a class="btn btn-ghost magnetic" href="https://github.com/edulazycreator-beep?tab=repositories" target="_blank" rel="noopener">
-        Semua repositori ↗
-      </a>
-    </div>
-  </section>
-
-  <!-- STACK -->
-  <section class="section" id="stack">
-    <div class="section-head">
-      <span class="eyebrow" data-reveal>03 / SISTEM</span>
-      <h2 class="section-title" data-reveal style="--d:80ms">Teknologi yang muncul <br />di <em>repositori publik.</em></h2>
-    </div>
-
-    <div class="stack-grid">
-      <div class="stack-item" data-reveal><span class="stack-dot" style="--c:#8b7cff"></span><small>01</small>Kotlin / Android</div>
-      <div class="stack-item" data-reveal style="--d:50ms"><span class="stack-dot" style="--c:#38d9ff"></span><small>02</small>HTML / CSS / JavaScript</div>
-      <div class="stack-item" data-reveal style="--d:100ms"><span class="stack-dot" style="--c:#be5cff"></span><small>03</small>C++ / Audio</div>
-      <div class="stack-item" data-reveal style="--d:150ms"><span class="stack-dot" style="--c:#56e6a5"></span><small>04</small>Swift / Apple platforms</div>
-      <div class="stack-item" data-reveal style="--d:200ms"><span class="stack-dot" style="--c:#f8c45c"></span><small>05</small>C# / Desktop</div>
-      <div class="stack-item" data-reveal style="--d:250ms"><span class="stack-dot" style="--c:#ff7096"></span><small>06</small>Product experiments</div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="section contact" id="contact">
-    <div class="contact-inner" data-reveal>
-      <span class="eyebrow">04 — Kontak</span>
-      <h2 class="contact-title">Punya ide? <br /><em>Mari kita bangun.</em></h2>
-      <p class="contact-sub">Terbuka untuk proyek freelance, kolaborasi open source, atau sekadar bertukar pikiran soal produk.</p>
-      <div class="cta-row center">
-        <a class="btn btn-primary magnetic" href="https://github.com/edulazycreator-beep" target="_blank" rel="noopener">
-          Hubungi via GitHub
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <!-- kartu unggulan -->
+        <a class="card card--feature reveal" href="https://github.com/edulazycreator-beep/radio-nusantara" target="_blank" rel="noopener noreferrer">
+          <span class="type">Kotlin · Android <span class="arrow" aria-hidden="true">&#8599;</span></span>
+          <h3>radio-nusantara</h3>
+          <p>Aplikasi radio online Indonesia dengan Jetpack Compose. Daftar stasiun, pemutaran stabil, dan antarmuka gelap yang bersih.</p>
+          <div class="feat-foot">
+            <ul class="tags">
+              <li>Kotlin</li><li>Jetpack Compose</li><li>Media3</li><li>Android</li>
+            </ul>
+          </div>
+          <span class="goto">Buka repositori <span aria-hidden="true">&#8599;</span></span>
         </a>
+
+        <a class="card reveal" href="https://github.com/edulazycreator-beep/9droid" target="_blank" rel="noopener noreferrer">
+          <span class="type">Kotlin · Android <span class="arrow" aria-hidden="true">&#8599;</span></span>
+          <h3>9droid</h3>
+          <p>Proyek Android terbaru — eksperimen fitur dan arsitektur Compose modern.</p>
+          <ul class="tags"><li>Kotlin</li><li>Compose</li></ul>
+        </a>
+
+        <a class="card reveal" href="https://edulazycreator-beep.github.io/sdm-landing-page/" target="_blank" rel="noopener noreferrer">
+          <span class="type">Android · Landing <span class="arrow" aria-hidden="true">&#8599;</span></span>
+          <h3>SDM</h3>
+          <p>Smart Download Manager — utilitas unduhan dengan halaman produknya sendiri.</p>
+          <ul class="tags"><li>Android</li><li>Web</li></ul>
+        </a>
+
+        <a class="card reveal" href="https://github.com/edulazycreator-beep/Live-Core-Studio" target="_blank" rel="noopener noreferrer">
+          <span class="type">C# <span class="arrow" aria-hidden="true">&#8599;</span></span>
+          <h3>Live-Core-Studio</h3>
+          <p>Software studio dan alur kerja produksi siaran, dari persiapan sampai on-air.</p>
+          <ul class="tags"><li>C#</li><li>Broadcast</li></ul>
+        </a>
+
+        <a class="card reveal" href="https://github.com/edulazycreator-beep/livecore-studio-macos" target="_blank" rel="noopener noreferrer">
+          <span class="type">Swift · macOS <span class="arrow" aria-hidden="true">&#8599;</span></span>
+          <h3>livecore-studio-macos</h3>
+          <p>Broadcast Production Switcher native untuk macOS, dengan pipeline DMG otomatis.</p>
+          <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>macOS</li></ul>
+        </a>
+
+        <a class="card reveal" href="https://github.com/edulazycreator-beep/MIX-IT" target="_blank" rel="noopener noreferrer">
+          <span class="type">C++ <span class="arrow" aria-hidden="true">&#8599;</span></span>
+          <h3>MIX-IT</h3>
+          <p>Eksperimen software audio native — pemrosesan sinyal di level rendah.</p>
+          <ul class="tags"><li>C++</li><li>Audio DSP</li></ul>
+        </a>
+
+        <a class="card reveal" href="https://github.com/edulazycreator-beep/flashmo" target="_blank" rel="noopener noreferrer">
+          <span class="type">Kotlin · Android <span class="arrow" aria-hidden="true">&#8599;</span></span>
+          <h3>flashmo</h3>
+          <p>Aplikasi senter bertema gelap dengan mode strobe dan SOS.</p>
+          <ul class="tags"><li>Kotlin</li><li>Compose</li><li>Utility</li></ul>
+        </a>
+
+        <a class="card reveal" href="https://github.com/edulazycreator-beep/YukLive" target="_blank" rel="noopener noreferrer">
+          <span class="type">Kotlin · Android <span class="arrow" aria-hidden="true">&#8599;</span></span>
+          <h3>YukLive</h3>
+          <p>Eksperimen live dan media — uji coba streaming dan pemutaran.</p>
+          <ul class="tags"><li>Kotlin</li><li>Media</li></ul>
+        </a>
+
+      </div>
+
+      <div class="bento-foot reveal">
+        <a class="btn btn--ghost" href="https://github.com/edulazycreator-beep?tab=repositories" target="_blank" rel="noopener noreferrer">
+          Semua repositori <span aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 STACK ============ -->
+  <section class="section" id="stack" aria-labelledby="stackTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="label">03 / Stack</p>
+        <h2 id="stackTitle">Alat yang dipakai setiap hari.</h2>
+      </div>
+
+      <div class="stack">
+        <div class="stack-row reveal">
+          <span class="n">01</span>
+          <h3>Kotlin &amp; Jetpack Compose</h3>
+          <p>Bahasa utama untuk Android — Compose untuk UI deklaratif, Material 3, dan arsitektur yang mudah dirawat.</p>
+        </div>
+        <div class="stack-row reveal">
+          <span class="n">02</span>
+          <h3>Swift &amp; SwiftUI</h3>
+          <p>Aplikasi native macOS dan iOS, termasuk pipeline build DMG otomatis untuk distribusi.</p>
+        </div>
+        <div class="stack-row reveal">
+          <span class="n">03</span>
+          <h3>C#</h3>
+          <p>Perangkat desktop untuk produksi siaran dan alur kerja studio.</p>
+        </div>
+        <div class="stack-row reveal">
+          <span class="n">04</span>
+          <h3>C++ / Audio DSP</h3>
+          <p>Pemrosesan audio native tingkat rendah, eksperimen mixer, dan tooling performa tinggi.</p>
+        </div>
+        <div class="stack-row reveal">
+          <span class="n">05</span>
+          <h3>TypeScript / Node</h3>
+          <p>Logika sisi server, tooling, dan otomatisasi build di lingkungan berbasis JavaScript.</p>
+        </div>
+        <div class="stack-row reveal">
+          <span class="n">06</span>
+          <h3>HTML, CSS &amp; JavaScript</h3>
+          <p>Landing page dan antarmuka statis tanpa framework — cepat, ringan, tanpa build step.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 CARA KERJA ============ -->
+  <section class="section" id="kerja" aria-labelledby="kerjaTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="label">04 / Cara kerja</p>
+        <h2 id="kerjaTitle">Riset, bangun, rilis. Tidak berhenti di tengah.</h2>
+      </div>
+
+      <div class="process">
+        <div class="step reveal">
+          <span class="n">01</span>
+          <h3>Riset</h3>
+          <p>Masalah dulu, bukan tampilan. Tentukan siapa pemakainya, apa yang harus jalan, dan batas yang realistis.</p>
+        </div>
+        <div class="step reveal">
+          <span class="n">02</span>
+          <h3>Bangun</h3>
+          <p>Kerjakan inti lebih dulu, iterasi cepat dalam siklus pendek. UI dan performa dinilai sejak baris pertama.</p>
+        </div>
+        <div class="step reveal">
+          <span class="n">03</span>
+          <h3>Rilis</h3>
+          <p>Build, tanda tangan, publikasi. Kalau belum bisa dipasang dan dipakai, belum selesai.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="label">FAQ</p>
+        <h2 id="faqTitle">Pertanyaan yang sering masuk.</h2>
+      </div>
+
+      <div class="faq reveal">
+        <details>
+          <summary>Apakah proyek open source?<span class="ic" aria-hidden="true"></span></summary>
+          <div class="answer">
+            Ya. Repositori publik bisa dibaca, di-clone, dan dipelajari lewat
+            <a href="https://github.com/edulazycreator-beep?tab=repositories" target="_blank" rel="noopener noreferrer">halaman GitHub</a>.
+            Sebagian besar proyek Android memakai GitHub Actions untuk build otomatis.
+          </div>
+        </details>
+
+        <details>
+          <summary>Bisa request fitur atau kolaborasi?<span class="ic" aria-hidden="true"></span></summary>
+          <div class="answer">
+            Bisa. Cara paling rapi: buka <em>issue</em> di repositori yang bersangkutan dengan deskripsi masalah dan konteksnya.
+            Untuk kolaborasi yang lebih besar, kirim ringkasan singkat lewat GitHub — saya balas bila cocok dengan kapasitas.
+          </div>
+        </details>
+
+        <details>
+          <summary>Platform apa saja yang dikerjakan?<span class="ic" aria-hidden="true"></span></summary>
+          <div class="answer">
+            Android (Kotlin/Compose), macOS (Swift/SwiftUI), desktop C# dan C++, serta web statis dengan HTML, CSS, dan JavaScript.
+            Sisi audio dan broadcast engineering juga termasuk — mulai dari radio online sampai switcher produksi.
+          </div>
+        </details>
+
+        <details>
+          <summary>Bagaimana cara menghubungi?<span class="ic" aria-hidden="true"></span></summary>
+          <div class="answer">
+            Lewat GitHub: <a href="https://github.com/edulazycreator-beep" target="_blank" rel="noopener noreferrer">github.com/edulazycreator-beep</a>.
+            Issue atau diskusi di repositori terkait adalah jalur tercepat untuk mendapat respons.
+          </div>
+        </details>
       </div>
     </div>
   </section>
 
 </main>
 
+<!-- ============ CTA AKHIR ============ -->
+<section class="final" id="kontak" aria-labelledby="kontakTitle">
+  <div class="wrap inner">
+    <h2 id="kontakTitle">Punya ide? Mari kita bangun.</h2>
+    <p>Terbuka untuk kolaborasi produk, aplikasi Android, atau tooling media dan siaran.</p>
+    <a class="btn btn--solid" href="https://github.com/edulazycreator-beep" target="_blank" rel="noopener noreferrer">Buka GitHub <span aria-hidden="true">&#8599;</span></a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
 <footer class="footer">
-  <div class="footer-inner">
-    <span>© <span id="year">2026</span> Edu Lazy Creator</span>
-    <span class="footer-sep">·</span>
-    <span>Dibangun dengan HTML, CSS &amp; JS murni</span>
-    <a href="#top" class="to-top">Kembali ke atas ↑</a>
+  <div class="wrap footer-inner">
+    <p class="fbrand">© 2026 Edu Lazy Creator</p>
+    <div class="footer-links">
+      <span>Dibangun dengan HTML, CSS &amp; JS murni</span>
+      <a class="to-top" href="#top">Kembali ke atas <span aria-hidden="true">&#8593;</span></a>
+    </div>
   </div>
 </footer>
 
-<script src="assets/script.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  document.documentElement.classList.add("js");
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- menu mobile ---------- */
+  var toggle = document.getElementById("menuToggle");
+  var menu = document.getElementById("mobileMenu");
+
+  function setMenu(open) {
+    if (!toggle || !menu) return;
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.setAttribute("aria-label", open ? "Tutup menu navigasi" : "Buka menu navigasi");
+    menu.classList.toggle("is-open", open);
+  }
+
+  if (toggle && menu) {
+    toggle.addEventListener("click", function () {
+      setMenu(toggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setMenu(false);
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+
+    // kembali ke tampilan desktop → pastikan state bersih
+    window.matchMedia("(min-width: 768px)").addEventListener("change", function (e) {
+      if (e.matches) setMenu(false);
+    });
+  }
+
+  /* ---------- scroll reveal ---------- */
+  var items = document.querySelectorAll(".reveal");
+
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    for (var i = 0; i < items.length; i++) items[i].classList.add("in");
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+
+    for (var j = 0; j < items.length; j++) io.observe(items[j]);
+  }
+
+  /* ---------- FAQ: hanya satu terbuka ---------- */
+  var faq = document.querySelectorAll(".faq details");
+  Array.prototype.forEach.call(faq, function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      Array.prototype.forEach.call(faq, function (other) {
+        if (other !== d) other.open = false;
+      });
+    });
+  });
+
+  /* ---------- nav: satu-satunya hal yang butuh state ---------- */
+  // tahun footer otomatis (tetap 2026 sesuai desain, tapi aman bila berubah)
+  var y = new Date().getFullYear();
+  var brand = document.querySelector(".footer .fbrand");
+  if (brand && y > 2026) brand.textContent = "© " + y + " Edu Lazy Creator";
+})();
+</script>
 </body>
 </html>
